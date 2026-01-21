@@ -12,6 +12,18 @@ Position the i.AI Opportunities Scan team as the central intelligence hub for al
 
 ## 🚀 Quick Start
 
+### 📱 Option 1: Deploy to Railway (Test on iPhone/Mobile)
+
+**Fastest way to test from any device!**
+
+1. **Deploy**: Go to [Railway.app](https://railway.app) → New Project → Deploy from GitHub
+2. **Configure**: Add `ANTHROPIC_API_KEY` in Variables tab
+3. **Access**: Get your URL and open on any device (iPhone, Android, laptop)
+
+👉 **[Full deployment guide →](DEPLOY.md)**
+
+### 💻 Option 2: Run Locally
+
 ```bash
 # Clone the repository
 git clone https://github.com/i-dot-ai/procure.git
@@ -28,13 +40,18 @@ pip install -r requirements.txt
 cp .env.example .env
 # Edit .env and add your ANTHROPIC_API_KEY
 
-# Run sample analysis
+# Run CLI
 python scripts/run_analysis.py --sample
+
+# OR run web interface
+python app.py
+# Open http://localhost:8000 in your browser
 ```
 
 ## 📋 Table of Contents
 
 - [Features](#features)
+- [Deploy to Railway (iPhone/Mobile)](#deploy-to-railway)
 - [System Architecture](#system-architecture)
 - [Installation](#installation)
 - [Configuration](#configuration)
@@ -54,6 +71,8 @@ python scripts/run_analysis.py --sample
 - **📊 Cost Analysis**: Calculate potential savings from consolidation
 - **🚨 Intelligent Alerts**: Automated notifications via Slack and email with severity prioritization
 - **📈 Trend Analysis**: Track AI procurement patterns across government
+- **📱 Mobile Web Interface**: Beautiful, responsive UI for iPhone/mobile access
+- **☁️ Cloud Deployment**: One-click deploy to Railway, Render, Fly.io, or Heroku
 
 ### Roadmap (Future Phases)
 
@@ -61,6 +80,26 @@ python scripts/run_analysis.py --sample
 - **✅ Quality Assessment**: Evaluate tenders against government AI guidance
 - **🤝 Department Outreach**: Direct coordination with procurement teams
 - **🔮 Predictive Analytics**: Forecast procurement patterns and needs
+
+## 📱 Deploy to Railway
+
+**Test Procure on your iPhone in 5 minutes!**
+
+The system includes a mobile-optimized web interface that you can deploy to Railway (or any cloud platform):
+
+1. Go to [Railway.app](https://railway.app)
+2. Create new project from GitHub
+3. Add `ANTHROPIC_API_KEY` environment variable
+4. Get your URL and test on any device!
+
+**Features**:
+- 🎨 Beautiful mobile-first design
+- ⚡ Real-time analysis
+- 📊 Interactive results
+- 🔧 Adjustable thresholds
+- 💰 Savings calculator
+
+**[→ Full deployment guide](DEPLOY.md)**
 
 ## 🏗️ System Architecture
 
