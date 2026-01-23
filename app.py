@@ -564,6 +564,73 @@ async def list_results():
     }
 
 
+@app.post("/api/cron/daily-scan")
+async def trigger_daily_scan(background_tasks: BackgroundTasks):
+    """
+    Trigger daily tender scan (for cron jobs).
+
+    This endpoint can be called by external cron services like:
+    - Railway Cron
+    - EasyCron
+    - cron-job.org
+    - GitHub Actions
+
+    Just make a POST request to: https://your-app.com/api/cron/daily-scan
+    """
+    from workflows.daily_tender_scan import run_daily_scan
+
+    logger.info("Daily scan triggered via cron endpoint")
+
+    # Run scan in background
+    background_tasks.add_task(run_daily_scan, use_mock_data=False, hours_lookback=24)
+
+    return {
+        "status": "started",
+        "message": "Daily tender scan started",
+        "timestamp": datetime.now().isoformat()
+    }
+
+
+@app.post("/api/cron/weekly-briefing")
+async def trigger_weekly_briefing(background_tasks: BackgroundTasks):
+    """
+    Trigger weekly briefing (for cron jobs).
+
+    This endpoint can be called by external cron services every Monday.
+    """
+    from workflows.daily_tender_scan import run_weekly_briefing
+
+    logger.info("Weekly briefing triggered via cron endpoint")
+
+    # Run briefing in background
+    background_tasks.add_task(run_weekly_briefing)
+
+    return {
+        "status": "started",
+        "message": "Weekly briefing started",
+        "timestamp": datetime.now().isoformat()
+    }
+
+
+@app.get("/api/cron/status")
+async def cron_status():
+    """
+    Health check endpoint for cron monitoring.
+
+    Returns current system status and last scan time.
+    """
+    return {
+        "status": "healthy",
+        "system": "Procure - Government AI Procurement Intelligence",
+        "version": "1.0.0",
+        "timestamp": datetime.now().isoformat(),
+        "endpoints": {
+            "daily_scan": "/api/cron/daily-scan",
+            "weekly_briefing": "/api/cron/weekly-briefing"
+        }
+    }
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)

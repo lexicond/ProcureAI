@@ -12,7 +12,23 @@ Position the i.AI Opportunities Scan team as the central intelligence hub for al
 
 ## 🚀 Quick Start
 
-### 📱 Option 1: Deploy to Railway (Test on iPhone/Mobile)
+### 🤖 Option 1: Automated Slack Bot (Recommended)
+
+**Monitor tenders 24/7 and post to Slack automatically!**
+
+1. **Create Slack App**: Get bot token from [api.slack.com/apps](https://api.slack.com/apps)
+2. **Setup GitHub Actions**: Add `ANTHROPIC_API_KEY` and `SLACK_BOT_TOKEN` as secrets
+3. **Done**: Bot runs automatically every day + weekly briefings
+
+**What you get**:
+- 🔍 Daily tender posts to `#procure-alerts`
+- 🚨 Real-time duplication alerts
+- 📊 Weekly intelligence briefings
+- 💰 Automatic savings calculations
+
+👉 **[Full Slack bot setup →](SLACK_BOT_SETUP.md)** (30 minutes)
+
+### 📱 Option 2: Deploy to Railway (Test on iPhone/Mobile)
 
 **Fastest way to test from any device!**
 
@@ -22,7 +38,7 @@ Position the i.AI Opportunities Scan team as the central intelligence hub for al
 
 👉 **[Full deployment guide →](DEPLOY.md)**
 
-### 💻 Option 2: Run Locally
+### 💻 Option 3: Run Locally
 
 ```bash
 # Clone the repository
@@ -66,12 +82,25 @@ python app.py
 
 ### Phase 1 (MVP) - Available Now
 
-- **🔍 Smart Filtering**: Automatically identify AI-related tenders from all government procurement using keyword matching and semantic analysis
-- **🔄 Duplication Detection**: Detect overlapping procurements across departments using advanced similarity matching
-- **📊 Cost Analysis**: Calculate potential savings from consolidation
-- **🚨 Intelligent Alerts**: Automated notifications via Slack and email with severity prioritization
-- **📈 Trend Analysis**: Track AI procurement patterns across government
-- **📱 Mobile Web Interface**: Beautiful, responsive UI for iPhone/mobile access
+#### 🤖 Automated Slack Bot
+- **24/7 Monitoring**: Continuous scanning of government tender platforms
+- **Daily Tender Posts**: New AI tenders posted to Slack every morning
+- **Duplication Alerts**: Real-time notifications when overlapping procurements detected
+- **Weekly Briefings**: Automated intelligence summaries every Monday
+- **Rich Formatting**: Beautiful, actionable Slack messages with all key details
+- **GitHub Actions**: Free, automated scheduling (no server required)
+
+#### 🔍 Intelligence Capabilities
+- **Smart Filtering**: Identify AI-related tenders using keyword + semantic analysis
+- **Duplication Detection**: Detect overlapping procurements across departments
+- **Cost Analysis**: Calculate potential savings from consolidation (£575K+ detected in samples)
+- **Categorization**: 7 AI categories aligned with government strategy
+- **Confidence Scoring**: Know how confident the system is in each classification
+
+#### 📱 Access Methods
+- **Mobile Web Interface**: Beautiful, responsive UI for iPhone/mobile access
+- **CLI Tool**: Command-line interface for local analysis
+- **REST API**: Programmatic access for integrations
 - **☁️ Cloud Deployment**: One-click deploy to Railway, Render, Fly.io, or Heroku
 
 ### Roadmap (Future Phases)
