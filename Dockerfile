@@ -27,4 +27,4 @@ ENV PYTHONUNBUFFERED=1
 ENV PORT=8000
 
 # Run the application
-CMD uvicorn app:app --host 0.0.0.0 --port ${PORT}
+CMD ["python", "start.py"]
